@@ -3,10 +3,10 @@ Imports System.Security.Cryptography
 Imports System.Text
 
 Module Koneksi
-    ' Pwd= kosong kalau XAMPP bawaan. Kalau MySQL kamu pakai password, isi di sini.
     Public conn As New MySqlConnection("Server=localhost;Database=laundryku;Uid=root;Pwd=;")
 
-    Public idUser As Integer     ' diisi saat login
+    Public idUser As Integer
+    Public namaUser As String
     Public peran As String       ' "customer" atau "admin"
 
     Public Sub Buka()
