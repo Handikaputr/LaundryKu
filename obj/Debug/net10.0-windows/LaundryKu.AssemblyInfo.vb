@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("LaundryKu"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afb8b802563a1c32ce28eb34b2b745df0d06fa94"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("LaundryKu"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("LaundryKu"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _
