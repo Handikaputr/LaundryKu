@@ -1,0 +1,199 @@
+Imports MySql.Data.MySqlClient
+
+Public Class FormAdmin
+
+    Dim idPesananDipilih As Integer = 0
+    Dim idLayananDipilih As Integer = 0
+
+    Private Sub FormAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        lblSapa.Text = "Halo, " & namaUser
+        dtpDari.Value = New DateTime(Date.Today.Year, Date.Today.Month, 1)
+        cmbStatus.SelectedIndex = 0
+        MuatPesanan()
+        MuatLayanan()
+        btnTampilkan_Click(Nothing, Nothing)
+    End Sub
+
+    ' ---------- Tab Pesanan Masuk ----------
+    Private Sub MuatPesanan()
+        Try
+            Buka()
+            Dim da As New MySqlDataAdapter("SELECT p.id_pesanan AS ID, u.nama AS Customer, l.nama_layanan AS Layanan, " &
+                                           "p.berat_estimasi AS Estimasi, p.berat_aktual AS Aktual, l.harga_per_kg AS Harga, " &
+                                           "p.total_harga AS Total, p.antar_jemput AS Antar, p.status AS Status " &
+                                           "FROM pesanan p JOIN users u ON p.id_user = u.id_user " &
+                                           "JOIN layanan l ON p.id_layanan = l.id_layanan ORDER BY p.id_pesanan DESC", conn)
+            Dim dt As New DataTable
+            da.Fill(dt)
+            dgvPesanan.DataSource = dt
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+        Finally
+            Tutup()
+        End Try
+    End Sub
+
+    Private Sub dgvPesanan_SelectionChanged(sender As Object, e As EventArgs) Handles dgvPesanan.SelectionChanged
+        If dgvPesanan.CurrentRow Is Nothing OrElse Not dgvPesanan.Columns.Contains("Status") Then Return
+        Dim r As DataGridViewRow = dgvPesanan.CurrentRow
+        idPesananDipilih = Convert.ToInt32(r.Cells("ID").Value)
+        lblCustomer.Text = r.Cells("Customer").Value & ""
+        lblLayanan.Text = r.Cells("Layanan").Value & ""
+        lblBeratEstimasi.Text = r.Cells("Estimasi").Value & " kg"
+        txtBeratAktual.Text = r.Cells("Aktual").Value & ""
+        cmbStatus.Text = r.Cells("Status").Value & ""
+        HitungTotal(Nothing, Nothing)
+    End Sub
+
+    Private Sub HitungTotal(sender As Object, e As EventArgs) Handles txtBeratAktual.TextChanged
+        Dim berat As Double
+        If dgvPesanan.CurrentRow IsNot Nothing AndAlso dgvPesanan.Columns.Contains("Harga") AndAlso
+           Double.TryParse(txtBeratAktual.Text, berat) AndAlso berat > 0 Then
+            Dim harga As Double = Convert.ToDouble(dgvPesanan.CurrentRow.Cells("Harga").Value)
+            lblTotal.Text = "Rp " & Math.Round(berat * harga, MidpointRounding.AwayFromZero).ToString("N0")
+        Else
+            lblTotal.Text = "Rp 0"
+        End If
+    End Sub
+
+    Private Sub btnSimpanPesanan_Click(sender As Object, e As EventArgs) Handles btnSimpanPesanan.Click
+        If idPesananDipilih = 0 Then
+            MessageBox.Show("Pilih pesanan dulu.")
+            Return
+        End If
+
+        ' berat aktual boleh kosong (belum ditimbang), tapi kalau diisi harus > 0
+        Dim berat As Double
+        Dim beratParam As Object = DBNull.Value
+        If txtBeratAktual.Text.Trim() <> "" Then
+            If Not Double.TryParse(txtBeratAktual.Text, berat) OrElse berat <= 0 Then
+                MessageBox.Show("Berat aktual harus angka lebih dari 0.")
+                Return
+            End If
+            beratParam = berat
+        End If
+        If (cmbStatus.Text = "Selesai" OrElse cmbStatus.Text = "Diambil") AndAlso txtBeratAktual.Text.Trim() = "" Then
+            MessageBox.Show("Isi berat aktual dulu sebelum status Selesai atau Diambil.")
+            Return
+        End If
+
+        Try
+            Buka()
+            Dim cmd As New MySqlCommand("UPDATE pesanan p JOIN layanan l ON p.id_layanan = l.id_layanan " &
+                                        "SET p.berat_aktual = @b, p.total_harga = ROUND(@b * l.harga_per_kg), p.status = @s, " &
+                                        "p.tanggal_selesai = IF(@s = 'Selesai', CURDATE(), p.tanggal_selesai) " &
+                                        "WHERE p.id_pesanan = @id", conn)
+            cmd.Parameters.AddWithValue("@b", beratParam)
+            cmd.Parameters.AddWithValue("@s", cmbStatus.Text)
+            cmd.Parameters.AddWithValue("@id", idPesananDipilih)
+            cmd.ExecuteNonQuery()
+            MessageBox.Show("Perubahan tersimpan.")
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+            Return
+        Finally
+            Tutup()
+        End Try
+        MuatPesanan()
+    End Sub
+
+    ' ---------- Tab Kelola Layanan ----------
+    Private Sub MuatLayanan()
+        Try
+            Buka()
+            Dim da As New MySqlDataAdapter("SELECT id_layanan AS ID, nama_layanan AS Layanan, harga_per_kg AS `Harga per kg` FROM layanan", conn)
+            Dim dt As New DataTable
+            da.Fill(dt)
+            dgvLayanan.DataSource = dt
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+        Finally
+            Tutup()
+        End Try
+    End Sub
+
+    Private Sub dgvLayanan_SelectionChanged(sender As Object, e As EventArgs) Handles dgvLayanan.SelectionChanged
+        If dgvLayanan.CurrentRow Is Nothing OrElse Not dgvLayanan.Columns.Contains("Harga per kg") Then Return
+        Dim r As DataGridViewRow = dgvLayanan.CurrentRow
+        idLayananDipilih = Convert.ToInt32(r.Cells("ID").Value)
+        txtNamaLayanan.Text = r.Cells("Layanan").Value & ""
+        txtHarga.Text = r.Cells("Harga per kg").Value & ""
+    End Sub
+
+    Private Sub btnSimpanLayanan_Click(sender As Object, e As EventArgs) Handles btnSimpanLayanan.Click
+        If idLayananDipilih = 0 Then
+            MessageBox.Show("Pilih layanan dulu.")
+            Return
+        End If
+        SimpanLayanan("UPDATE layanan SET nama_layanan=@n, harga_per_kg=@h WHERE id_layanan=@id")
+    End Sub
+
+    Private Sub btnTambahLayanan_Click(sender As Object, e As EventArgs) Handles btnTambahLayanan.Click
+        SimpanLayanan("INSERT INTO layanan (nama_layanan, harga_per_kg) VALUES (@n, @h)")
+    End Sub
+
+    ' dipakai tombol Simpan (UPDATE) dan Tambah (INSERT)
+    Private Sub SimpanLayanan(sql As String)
+        Dim harga As Integer
+        If txtNamaLayanan.Text.Trim() = "" OrElse Not Integer.TryParse(txtHarga.Text, harga) OrElse harga <= 0 Then
+            MessageBox.Show("Nama harus diisi dan harga berupa angka lebih dari 0.")
+            Return
+        End If
+        Try
+            Buka()
+            Dim cmd As New MySqlCommand(sql, conn)
+            cmd.Parameters.AddWithValue("@n", txtNamaLayanan.Text.Trim())
+            cmd.Parameters.AddWithValue("@h", harga)
+            cmd.Parameters.AddWithValue("@id", idLayananDipilih)
+            cmd.ExecuteNonQuery()
+            MessageBox.Show("Layanan tersimpan.")
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+            Return
+        Finally
+            Tutup()
+        End Try
+        MuatLayanan()
+    End Sub
+
+    ' ---------- Tab Laporan ----------
+    Private Sub btnTampilkan_Click(sender As Object, e As EventArgs) Handles btnTampilkan.Click
+        Try
+            Buka()
+            Dim da As New MySqlDataAdapter("SELECT l.nama_layanan AS Layanan, COUNT(*) AS `Jumlah pesanan`, " &
+                                           "SUM(p.berat_aktual) AS `Total berat (kg)`, SUM(p.total_harga) AS Pendapatan " &
+                                           "FROM pesanan p JOIN layanan l ON p.id_layanan = l.id_layanan " &
+                                           "WHERE p.status IN ('Selesai', 'Diambil') AND p.tanggal_masuk BETWEEN @d1 AND @d2 " &
+                                           "GROUP BY l.nama_layanan", conn)
+            da.SelectCommand.Parameters.AddWithValue("@d1", dtpDari.Value.Date)
+            da.SelectCommand.Parameters.AddWithValue("@d2", dtpSampai.Value.Date)
+            Dim dt As New DataTable
+            da.Fill(dt)
+            dgvLaporan.DataSource = dt
+
+            Dim jumlah As Integer = 0
+            Dim total As Double = 0
+            For Each r As DataRow In dt.Rows
+                jumlah += Convert.ToInt32(r("Jumlah pesanan"))
+                If Not IsDBNull(r("Pendapatan")) Then total += Convert.ToDouble(r("Pendapatan"))
+            Next
+            lblJumlah.Text = jumlah.ToString()
+            lblPendapatan.Text = "Rp " & total.ToString("N0")
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+        Finally
+            Tutup()
+        End Try
+    End Sub
+
+    ' pesanan baru dari customer muncul tiap pindah tab
+    Private Sub tabAdmin_SelectedIndexChanged(sender As Object, e As EventArgs) Handles tabAdmin.SelectedIndexChanged
+        MuatPesanan()
+        MuatLayanan()
+    End Sub
+
+    Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
+        Me.Close()
+    End Sub
+
+End Class
