@@ -39,114 +39,121 @@ Partial Class FormLogin
         '
         Me.pnlKiri.Location = New System.Drawing.Point(0, 0)
         Me.pnlKiri.Name = "pnlKiri"
-        Me.pnlKiri.Size = New System.Drawing.Size(300, 440)
+        Me.pnlKiri.Size = New System.Drawing.Size(340, 520)
+        Me.pnlKiri.BackColor = System.Drawing.Color.FromArgb(15, 40, 60)
         Me.pnlKiri.TabIndex = 0
-        Me.pnlKiri.BackColor = System.Drawing.Color.FromArgb(22, 78, 99)
         '
         'lblBrand
         '
-        Me.lblBrand.Location = New System.Drawing.Point(30, 150)
+        Me.lblBrand.Location = New System.Drawing.Point(40, 180)
         Me.lblBrand.Name = "lblBrand"
         Me.lblBrand.AutoSize = True
-        Me.lblBrand.TabIndex = 1
-        Me.lblBrand.Text = "LaundryKu"
+        Me.lblBrand.Text = "ZuLaundry"
+        Me.lblBrand.Font = New System.Drawing.Font("Segoe UI", 26.0!, System.Drawing.FontStyle.Bold)
         Me.lblBrand.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.lblBrand.Font = New System.Drawing.Font("Segoe UI", 22.0!, System.Drawing.FontStyle.Bold)
+        Me.lblBrand.TabIndex = 1
         '
         'lblTagline
         '
-        Me.lblTagline.Location = New System.Drawing.Point(32, 205)
+        Me.lblTagline.Location = New System.Drawing.Point(44, 242)
         Me.lblTagline.Name = "lblTagline"
-        Me.lblTagline.Size = New System.Drawing.Size(240, 50)
-        Me.lblTagline.TabIndex = 2
-        Me.lblTagline.Text = "Pesan laundry dari komputer, pantau status cucianmu."
+        Me.lblTagline.AutoSize = False
+        Me.lblTagline.Size = New System.Drawing.Size(250, 70)
+        Me.lblTagline.Text = "Pesan laundry dari komputer, pantau status cucianmu kapan saja."
+        Me.lblTagline.Font = New System.Drawing.Font("Segoe UI", 11.0!)
         Me.lblTagline.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225)
-        Me.lblTagline.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.lblTagline.TabIndex = 2
         '
         'lblJudul
         '
-        Me.lblJudul.Location = New System.Drawing.Point(338, 80)
+        Me.lblJudul.Location = New System.Drawing.Point(396, 90)
         Me.lblJudul.Name = "lblJudul"
         Me.lblJudul.AutoSize = True
-        Me.lblJudul.TabIndex = 3
-        Me.lblJudul.Text = "Masuk"
+        Me.lblJudul.Text = "Selamat datang"
+        Me.lblJudul.Font = New System.Drawing.Font("Segoe UI", 22.0!, System.Drawing.FontStyle.Bold)
         Me.lblJudul.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
-        Me.lblJudul.Font = New System.Drawing.Font("Segoe UI", 20.0!, System.Drawing.FontStyle.Bold)
+        Me.lblJudul.TabIndex = 3
         '
         'lblSub
         '
-        Me.lblSub.Location = New System.Drawing.Point(340, 124)
+        Me.lblSub.Location = New System.Drawing.Point(400, 138)
         Me.lblSub.Name = "lblSub"
         Me.lblSub.AutoSize = True
-        Me.lblSub.TabIndex = 4
-        Me.lblSub.Text = "Gunakan akun yang sudah terdaftar."
+        Me.lblSub.Text = "Masuk dengan akun yang sudah terdaftar."
+        Me.lblSub.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.lblSub.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139)
+        Me.lblSub.TabIndex = 4
         '
         'lblUsernameCap
         '
-        Me.lblUsernameCap.Location = New System.Drawing.Point(340, 170)
+        Me.lblUsernameCap.Location = New System.Drawing.Point(400, 192)
         Me.lblUsernameCap.Name = "lblUsernameCap"
         Me.lblUsernameCap.AutoSize = True
-        Me.lblUsernameCap.TabIndex = 5
         Me.lblUsernameCap.Text = "Username"
+        Me.lblUsernameCap.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.lblUsernameCap.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
+        Me.lblUsernameCap.TabIndex = 5
         '
         'txtUsername
         '
-        Me.txtUsername.Location = New System.Drawing.Point(340, 192)
+        Me.txtUsername.Location = New System.Drawing.Point(400, 216)
         Me.txtUsername.Name = "txtUsername"
-        Me.txtUsername.Size = New System.Drawing.Size(380, 23)
+        Me.txtUsername.Size = New System.Drawing.Size(400, 27)
+        Me.txtUsername.Font = New System.Drawing.Font("Segoe UI", 11.0!)
         Me.txtUsername.TabIndex = 6
         '
         'lblPasswordCap
         '
-        Me.lblPasswordCap.Location = New System.Drawing.Point(340, 232)
+        Me.lblPasswordCap.Location = New System.Drawing.Point(400, 264)
         Me.lblPasswordCap.Name = "lblPasswordCap"
         Me.lblPasswordCap.AutoSize = True
-        Me.lblPasswordCap.TabIndex = 7
         Me.lblPasswordCap.Text = "Password"
+        Me.lblPasswordCap.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.lblPasswordCap.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
+        Me.lblPasswordCap.TabIndex = 7
         '
         'txtPassword
         '
-        Me.txtPassword.Location = New System.Drawing.Point(340, 254)
+        Me.txtPassword.Location = New System.Drawing.Point(400, 288)
         Me.txtPassword.Name = "txtPassword"
-        Me.txtPassword.Size = New System.Drawing.Size(380, 23)
-        Me.txtPassword.TabIndex = 8
+        Me.txtPassword.Size = New System.Drawing.Size(400, 27)
+        Me.txtPassword.Font = New System.Drawing.Font("Segoe UI", 11.0!)
         Me.txtPassword.UseSystemPasswordChar = True
+        Me.txtPassword.TabIndex = 8
         '
         'btnMasuk
         '
-        Me.btnMasuk.Location = New System.Drawing.Point(340, 310)
+        Me.btnMasuk.Location = New System.Drawing.Point(400, 348)
         Me.btnMasuk.Name = "btnMasuk"
-        Me.btnMasuk.Size = New System.Drawing.Size(380, 38)
-        Me.btnMasuk.TabIndex = 9
+        Me.btnMasuk.Size = New System.Drawing.Size(400, 44)
         Me.btnMasuk.Text = "Masuk"
+        Me.btnMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
+        Me.btnMasuk.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.btnMasuk.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnMasuk.FlatAppearance.BorderSize = 0
         Me.btnMasuk.UseVisualStyleBackColor = False
-        Me.btnMasuk.BackColor = System.Drawing.Color.FromArgb(21, 94, 117)
-        Me.btnMasuk.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnMasuk.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
         Me.btnMasuk.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnMasuk.BackColor = System.Drawing.Color.FromArgb(14, 116, 144)
+        Me.btnMasuk.TabIndex = 9
         '
         'lnkDaftar
         '
-        Me.lnkDaftar.Location = New System.Drawing.Point(340, 366)
+        Me.lnkDaftar.Location = New System.Drawing.Point(400, 414)
         Me.lnkDaftar.Name = "lnkDaftar"
-        Me.lnkDaftar.AutoSize = True
-        Me.lnkDaftar.TabIndex = 10
         Me.lnkDaftar.Text = "Belum punya akun? Daftar"
+        Me.lnkDaftar.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.lnkDaftar.AutoSize = True
         Me.lnkDaftar.LinkColor = System.Drawing.Color.FromArgb(14, 116, 144)
+        Me.lnkDaftar.TabIndex = 10
         '
         'FormLogin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(760, 440)
-        Me.Controls.Add(Me.pnlKiri)
+        Me.ClientSize = New System.Drawing.Size(860, 520)
         Me.pnlKiri.Controls.Add(Me.lblBrand)
         Me.pnlKiri.Controls.Add(Me.lblTagline)
+        Me.Controls.Add(Me.pnlKiri)
         Me.Controls.Add(Me.lblJudul)
         Me.Controls.Add(Me.lblSub)
         Me.Controls.Add(Me.lblUsernameCap)
@@ -161,7 +168,7 @@ Partial Class FormLogin
         Me.MaximizeBox = False
         Me.AcceptButton = Me.btnMasuk
         Me.Name = "FormLogin"
-        Me.Text = "LaundryKu - Login"
+        Me.Text = "ZuLaundry - Login"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

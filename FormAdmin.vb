@@ -7,6 +7,7 @@ Public Class FormAdmin
 
     Private Sub FormAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblSapa.Text = "Halo, " & namaUser
+        PilihMenu(tabAdmin, lblHalaman, {btnMenu1, btnMenu2, btnMenu3}, 0)
         dtpDari.Value = New DateTime(Date.Today.Year, Date.Today.Month, 1)
         cmbStatus.SelectedIndex = 0
         MuatPesanan()
@@ -190,6 +191,16 @@ Public Class FormAdmin
     Private Sub tabAdmin_SelectedIndexChanged(sender As Object, e As EventArgs) Handles tabAdmin.SelectedIndexChanged
         MuatPesanan()
         MuatLayanan()
+    End Sub
+
+    ' ---------- Menu sidebar ----------
+    Private Sub btnMenu_Click(sender As Object, e As EventArgs) Handles btnMenu1.Click, btnMenu2.Click, btnMenu3.Click
+        Dim tombol() As Button = {btnMenu1, btnMenu2, btnMenu3}
+        PilihMenu(tabAdmin, lblHalaman, tombol, Array.IndexOf(tombol, DirectCast(sender, Button)))
+    End Sub
+
+    Private Sub dgv_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvPesanan.CellFormatting, dgvLayanan.CellFormatting, dgvLaporan.CellFormatting
+        FormatSel(DirectCast(sender, DataGridView), e)
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click

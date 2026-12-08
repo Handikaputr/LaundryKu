@@ -6,6 +6,8 @@ Public Class FormCustomer
 
     Private Sub FormCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblSapa.Text = "Halo, " & namaUser
+        PilihMenu(tabCustomer, lblHalaman, {btnMenu1, btnMenu2, btnMenu3}, 0)
+        dtLayanan.Clear()   ' supaya layanan tidak dobel saat login ulang
         Try
             Buka()
             Dim da As New MySqlDataAdapter("SELECT id_layanan, nama_layanan, harga_per_kg FROM layanan", conn)
@@ -122,6 +124,16 @@ Public Class FormCustomer
     Private Sub tabCustomer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles tabCustomer.SelectedIndexChanged
         MuatStatus()
         MuatRiwayat()
+    End Sub
+
+    ' ---------- Menu sidebar ----------
+    Private Sub btnMenu_Click(sender As Object, e As EventArgs) Handles btnMenu1.Click, btnMenu2.Click, btnMenu3.Click
+        Dim tombol() As Button = {btnMenu1, btnMenu2, btnMenu3}
+        PilihMenu(tabCustomer, lblHalaman, tombol, Array.IndexOf(tombol, DirectCast(sender, Button)))
+    End Sub
+
+    Private Sub dgv_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvStatus.CellFormatting, dgvRiwayat.CellFormatting
+        FormatSel(DirectCast(sender, DataGridView), e)
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
