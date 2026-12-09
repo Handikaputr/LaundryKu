@@ -81,6 +81,16 @@ Partial Class FormAdmin
         CType(Me.dgvPesanan, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dgvLayanan, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dgvLaporan, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.btnMenu4 = New System.Windows.Forms.Button()
+        Me.tpMember = New System.Windows.Forms.TabPage()
+        Me.pnlMember = New System.Windows.Forms.Panel()
+        Me.dgvMember = New System.Windows.Forms.DataGridView()
+        Me.pnlDetailMember = New System.Windows.Forms.Panel()
+        Me.lblMemberCap = New System.Windows.Forms.Label()
+        Me.lblNamaMember = New System.Windows.Forms.Label()
+        Me.lblInfoMember = New System.Windows.Forms.Label()
+        Me.btnStatusMember = New System.Windows.Forms.Button()
+        CType(Me.dgvMember, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         gayaHeader.BackColor = System.Drawing.Color.FromArgb(236, 243, 248)
         gayaHeader.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85)
@@ -725,11 +735,137 @@ Partial Class FormAdmin
         Me.dgvLaporan.DefaultCellStyle = gayaSel
         Me.dgvLaporan.TabIndex = 53
         '
+        'btnMenu4
+        '
+        Me.btnMenu4.Name = "btnMenu4"
+        Me.btnMenu4.Size = New System.Drawing.Size(210, 44)
+        Me.btnMenu4.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.btnMenu4.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225)
+        Me.btnMenu4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnMenu4.FlatAppearance.BorderSize = 0
+        Me.btnMenu4.UseVisualStyleBackColor = False
+        Me.btnMenu4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnMenu4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.btnMenu4.Padding = New System.Windows.Forms.Padding(18, 0, 0, 0)
+        Me.btnMenu4.BackColor = System.Drawing.Color.FromArgb(15, 40, 60)
+        Me.btnMenu4.TabIndex = 4
+        Me.btnMenu4.Location = New System.Drawing.Point(0, 236)
+        Me.btnMenu4.Text = "Daftar Member"
+        '
+        'tpMember
+        '
+        Me.tpMember.Location = New System.Drawing.Point(4, 5)
+        Me.tpMember.Name = "tpMember"
+        Me.tpMember.Size = New System.Drawing.Size(942, 539)
+        Me.tpMember.BackColor = System.Drawing.Color.FromArgb(241, 245, 249)
+        Me.tpMember.UseVisualStyleBackColor = False
+        Me.tpMember.TabIndex = 28
+        Me.tpMember.Text = "Daftar Member"
+        '
+        'pnlMember
+        '
+        Me.pnlMember.Location = New System.Drawing.Point(16, 16)
+        Me.pnlMember.Name = "pnlMember"
+        Me.pnlMember.Size = New System.Drawing.Size(600, 507)
+        Me.pnlMember.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlMember.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.pnlMember.TabIndex = 29
+        '
+        'dgvMember
+        '
+        Me.dgvMember.Location = New System.Drawing.Point(8, 8)
+        Me.dgvMember.Name = "dgvMember"
+        Me.dgvMember.Size = New System.Drawing.Size(584, 491)
+        Me.dgvMember.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.dgvMember.AllowUserToAddRows = False
+        Me.dgvMember.AllowUserToDeleteRows = False
+        Me.dgvMember.AllowUserToResizeRows = False
+        Me.dgvMember.MultiSelect = False
+        Me.dgvMember.RowHeadersVisible = False
+        Me.dgvMember.EnableHeadersVisualStyles = False
+        Me.dgvMember.ReadOnly = True
+        Me.dgvMember.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.dgvMember.GridColor = System.Drawing.Color.FromArgb(226, 232, 240)
+        Me.dgvMember.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.dgvMember.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
+        Me.dgvMember.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
+        Me.dgvMember.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.dgvMember.ColumnHeadersHeight = 40
+        Me.dgvMember.RowTemplate.Height = 36
+        Me.dgvMember.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvMember.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.dgvMember.ColumnHeadersDefaultCellStyle = gayaHeader
+        Me.dgvMember.DefaultCellStyle = gayaSel
+        Me.dgvMember.TabIndex = 30
+        '
+        'pnlDetailMember
+        '
+        Me.pnlDetailMember.Location = New System.Drawing.Point(632, 16)
+        Me.pnlDetailMember.Name = "pnlDetailMember"
+        Me.pnlDetailMember.Size = New System.Drawing.Size(290, 507)
+        Me.pnlDetailMember.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlDetailMember.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.pnlDetailMember.TabIndex = 31
+        '
+        'lblMemberCap
+        '
+        Me.lblMemberCap.Location = New System.Drawing.Point(20, 18)
+        Me.lblMemberCap.Name = "lblMemberCap"
+        Me.lblMemberCap.AutoSize = True
+        Me.lblMemberCap.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.lblMemberCap.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
+        Me.lblMemberCap.TabIndex = 32
+        Me.lblMemberCap.Text = "Data member"
+        '
+        'lblNamaMember
+        '
+        Me.lblNamaMember.Location = New System.Drawing.Point(20, 56)
+        Me.lblNamaMember.Name = "lblNamaMember"
+        Me.lblNamaMember.AutoSize = True
+        Me.lblNamaMember.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.lblNamaMember.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
+        Me.lblNamaMember.TabIndex = 33
+        Me.lblNamaMember.Text = "-"
+        '
+        'lblInfoMember
+        '
+        Me.lblInfoMember.Name = "lblInfoMember"
+        Me.lblInfoMember.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.lblInfoMember.TabIndex = 33
+        Me.lblInfoMember.Location = New System.Drawing.Point(20, 114)
+        Me.lblInfoMember.AutoSize = False
+        Me.lblInfoMember.Size = New System.Drawing.Size(250, 60)
+        Me.lblInfoMember.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139)
+        Me.lblInfoMember.Text = "Member nonaktif tidak bisa login. Riwayat pesanannya tetap tersimpan."
+        '
+        'btnStatusMember
+        '
+        Me.btnStatusMember.Name = "btnStatusMember"
+        Me.btnStatusMember.Size = New System.Drawing.Size(250, 42)
+        Me.btnStatusMember.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
+        Me.btnStatusMember.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.btnStatusMember.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnStatusMember.FlatAppearance.BorderSize = 0
+        Me.btnStatusMember.UseVisualStyleBackColor = False
+        Me.btnStatusMember.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStatusMember.BackColor = System.Drawing.Color.FromArgb(14, 116, 144)
+        Me.btnStatusMember.TabIndex = 37
+        Me.btnStatusMember.Location = New System.Drawing.Point(20, 188)
+        Me.btnStatusMember.Text = "Nonaktifkan"
+        '
         'FormAdmin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1160, 620)
+        Me.pnlMember.Controls.Add(Me.dgvMember)
+        Me.pnlDetailMember.Controls.Add(Me.lblMemberCap)
+        Me.pnlDetailMember.Controls.Add(Me.lblNamaMember)
+        Me.pnlDetailMember.Controls.Add(Me.lblInfoMember)
+        Me.pnlDetailMember.Controls.Add(Me.btnStatusMember)
+        Me.tpMember.Controls.Add(Me.pnlMember)
+        Me.tpMember.Controls.Add(Me.pnlDetailMember)
+        Me.pnlSidebar.Controls.Add(Me.btnMenu4)
         Me.pnlSidebar.Controls.Add(Me.lblBrand)
         Me.pnlSidebar.Controls.Add(Me.btnMenu1)
         Me.pnlSidebar.Controls.Add(Me.btnMenu2)
@@ -781,6 +917,7 @@ Partial Class FormAdmin
         Me.tabAdmin.Controls.Add(Me.tpPesanan)
         Me.tabAdmin.Controls.Add(Me.tpLayanan)
         Me.tabAdmin.Controls.Add(Me.tpLaporan)
+        Me.tabAdmin.Controls.Add(Me.tpMember)
         Me.Controls.Add(Me.pnlSidebar)
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.tabAdmin)
@@ -792,6 +929,7 @@ Partial Class FormAdmin
         CType(Me.dgvPesanan, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dgvLayanan, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dgvLaporan, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dgvMember, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -851,5 +989,14 @@ Partial Class FormAdmin
     Friend WithEvents lblPendapatan As System.Windows.Forms.Label
     Friend WithEvents pnlTabelLaporan As System.Windows.Forms.Panel
     Friend WithEvents dgvLaporan As System.Windows.Forms.DataGridView
+    Friend WithEvents btnMenu4 As System.Windows.Forms.Button
+    Friend WithEvents tpMember As System.Windows.Forms.TabPage
+    Friend WithEvents pnlMember As System.Windows.Forms.Panel
+    Friend WithEvents dgvMember As System.Windows.Forms.DataGridView
+    Friend WithEvents pnlDetailMember As System.Windows.Forms.Panel
+    Friend WithEvents lblMemberCap As System.Windows.Forms.Label
+    Friend WithEvents lblNamaMember As System.Windows.Forms.Label
+    Friend WithEvents lblInfoMember As System.Windows.Forms.Label
+    Friend WithEvents btnStatusMember As System.Windows.Forms.Button
 
 End Class

@@ -28,10 +28,12 @@ Module Tampilan
                 latar = Color.FromArgb(224, 242, 254) : teks = Color.FromArgb(7, 89, 133)
             Case "Dicuci"
                 latar = Color.FromArgb(224, 231, 255) : teks = Color.FromArgb(55, 48, 163)
-            Case "Selesai"
+            Case "Selesai", "Aktif"
                 latar = Color.FromArgb(220, 252, 231) : teks = Color.FromArgb(22, 101, 52)
             Case "Diambil"
                 latar = Color.FromArgb(226, 232, 240) : teks = Color.FromArgb(51, 65, 85)
+            Case "Ditolak", "Nonaktif"
+                latar = Color.FromArgb(254, 226, 226) : teks = Color.FromArgb(153, 27, 27)
             Case Else
                 Return
         End Select

@@ -7,13 +7,14 @@ Public Class FormAdmin
 
     Private Sub FormAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblSapa.Text = "Halo, " & namaUser
-        PilihMenu(tabAdmin, lblHalaman, {btnMenu1, btnMenu2, btnMenu3}, 0)
+        PilihMenu(tabAdmin, lblHalaman, {btnMenu1, btnMenu2, btnMenu3, btnMenu4}, 0)
         dtpDari.Value = New DateTime(Date.Today.Year, Date.Today.Month, 1)
         ' tambah Ditolak ke pilihan status kalau belum ada di Designer
         If Not cmbStatus.Items.Contains("Ditolak") Then cmbStatus.Items.Add("Ditolak")
         cmbStatus.SelectedIndex = 0
         MuatPesanan()
         MuatLayanan()
+        MuatMember()
         btnTampilkan_Click(Nothing, Nothing)
     End Sub
 
@@ -235,19 +236,69 @@ Public Class FormAdmin
         End Try
     End Sub
 
+    ' ---------- Tab Daftar Member ----------
+    Private Sub MuatMember()
+        Try
+            Buka()
+            Dim da As New MySqlDataAdapter("SELECT id_user AS ID, nama AS Nama, no_hp AS `No HP`, username AS Username, " &
+                "IF(status_aktif = 1, 'Aktif', 'Nonaktif') AS Status FROM users WHERE peran = 'customer' ORDER BY nama", conn)
+            Dim dt As New DataTable
+            da.Fill(dt)
+            dgvMember.DataSource = dt
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+        Finally
+            Tutup()
+        End Try
+    End Sub
+
+    Private Sub dgvMember_SelectionChanged(sender As Object, e As EventArgs) Handles dgvMember.SelectionChanged
+        If dgvMember.CurrentRow Is Nothing OrElse Not dgvMember.Columns.Contains("Status") Then Return
+        lblNamaMember.Text = dgvMember.CurrentRow.Cells("Nama").Value & ""
+        btnStatusMember.Text = If(dgvMember.CurrentRow.Cells("Status").Value & "" = "Aktif", "Nonaktifkan", "Aktifkan")
+    End Sub
+
+    ' "hapus" member = status_aktif jadi 0, datanya tidak dihapus
+    Private Sub btnStatusMember_Click(sender As Object, e As EventArgs) Handles btnStatusMember.Click
+        If dgvMember.CurrentRow Is Nothing Then
+            MessageBox.Show("Pilih member dulu.")
+            Return
+        End If
+        Dim id As Integer = Convert.ToInt32(dgvMember.CurrentRow.Cells("ID").Value)
+        Dim nama As String = dgvMember.CurrentRow.Cells("Nama").Value & ""
+        Dim statusBaru As Integer = If(dgvMember.CurrentRow.Cells("Status").Value & "" = "Aktif", 0, 1)
+        Dim aksi As String = If(statusBaru = 0, "Nonaktifkan", "Aktifkan")
+        If MessageBox.Show(aksi & " member " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
+
+        Try
+            Buka()
+            Dim cmd As New MySqlCommand("UPDATE users SET status_aktif = @s WHERE id_user = @id AND peran = 'customer'", conn)
+            cmd.Parameters.AddWithValue("@s", statusBaru)
+            cmd.Parameters.AddWithValue("@id", id)
+            cmd.ExecuteNonQuery()
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+            Return
+        Finally
+            Tutup()
+        End Try
+        MuatMember()
+    End Sub
+
     ' pesanan baru dari customer muncul tiap pindah tab
     Private Sub tabAdmin_SelectedIndexChanged(sender As Object, e As EventArgs) Handles tabAdmin.SelectedIndexChanged
         MuatPesanan()
         MuatLayanan()
+        MuatMember()
     End Sub
 
     ' ---------- Menu sidebar ----------
-    Private Sub btnMenu_Click(sender As Object, e As EventArgs) Handles btnMenu1.Click, btnMenu2.Click, btnMenu3.Click
-        Dim tombol() As Button = {btnMenu1, btnMenu2, btnMenu3}
+    Private Sub btnMenu_Click(sender As Object, e As EventArgs) Handles btnMenu1.Click, btnMenu2.Click, btnMenu3.Click, btnMenu4.Click
+        Dim tombol() As Button = {btnMenu1, btnMenu2, btnMenu3, btnMenu4}
         PilihMenu(tabAdmin, lblHalaman, tombol, Array.IndexOf(tombol, DirectCast(sender, Button)))
     End Sub
 
-    Private Sub dgv_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvPesanan.CellFormatting, dgvLayanan.CellFormatting, dgvLaporan.CellFormatting
+    Private Sub dgv_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvPesanan.CellFormatting, dgvLayanan.CellFormatting, dgvLaporan.CellFormatting, dgvMember.CellFormatting
         FormatSel(DirectCast(sender, DataGridView), e)
     End Sub
 
