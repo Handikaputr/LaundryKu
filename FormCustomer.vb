@@ -82,7 +82,7 @@ Public Class FormCustomer
     Private Sub MuatStatus()
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT l.nama_layanan AS Layanan, p.berat_estimasi AS `Berat (kg)`, " &
+            Dim da As New MySqlDataAdapter("SELECT p.id_pesanan AS ID, l.nama_layanan AS Layanan, p.berat_estimasi AS `Berat (kg)`, " &
                                            "DATE_FORMAT(p.tanggal_masuk, '%d-%m-%Y') AS `Tanggal masuk`, p.status AS Status " &
                                            "FROM pesanan p JOIN layanan l ON p.id_layanan = l.id_layanan " &
                                            "WHERE p.id_user = @u AND p.status <> 'Diambil' ORDER BY p.id_pesanan DESC", conn)
@@ -100,7 +100,7 @@ Public Class FormCustomer
     Private Sub MuatRiwayat()
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT DATE_FORMAT(p.tanggal_masuk, '%d-%m-%Y') AS Tanggal, l.nama_layanan AS Layanan, " &
+            Dim da As New MySqlDataAdapter("SELECT p.id_pesanan AS ID, DATE_FORMAT(p.tanggal_masuk, '%d-%m-%Y') AS Tanggal, l.nama_layanan AS Layanan, " &
                                            "COALESCE(p.berat_aktual, p.berat_estimasi) AS `Berat (kg)`, p.total_harga AS Total, p.status AS Status " &
                                            "FROM pesanan p JOIN layanan l ON p.id_layanan = l.id_layanan " &
                                            "WHERE p.id_user = @u AND l.nama_layanan LIKE @c ORDER BY p.id_pesanan DESC", conn)
@@ -134,6 +134,13 @@ Public Class FormCustomer
 
     Private Sub dgv_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvStatus.CellFormatting, dgvRiwayat.CellFormatting
         FormatSel(DirectCast(sender, DataGridView), e)
+    End Sub
+
+    ' klik dua kali baris pesanan untuk lihat detail
+    Private Sub dgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvStatus.CellDoubleClick, dgvRiwayat.CellDoubleClick
+        If e.RowIndex < 0 Then Return
+        Dim grid As DataGridView = DirectCast(sender, DataGridView)
+        TampilkanDetail(Convert.ToInt32(grid.Rows(e.RowIndex).Cells("ID").Value))
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click

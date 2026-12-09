@@ -302,6 +302,13 @@ Public Class FormAdmin
         FormatSel(DirectCast(sender, DataGridView), e)
     End Sub
 
+    ' klik dua kali baris pesanan untuk lihat detail
+    Private Sub dgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvPesanan.CellDoubleClick
+        If e.RowIndex < 0 Then Return
+        Dim grid As DataGridView = DirectCast(sender, DataGridView)
+        TampilkanDetail(Convert.ToInt32(grid.Rows(e.RowIndex).Cells("ID").Value))
+    End Sub
+
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
         Me.Close()
     End Sub
