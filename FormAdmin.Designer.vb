@@ -837,7 +837,7 @@ Partial Class FormAdmin
         Me.lblInfoMember.AutoSize = False
         Me.lblInfoMember.Size = New System.Drawing.Size(250, 60)
         Me.lblInfoMember.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139)
-        Me.lblInfoMember.Text = "Member nonaktif tidak bisa login. Riwayat pesanannya tetap tersimpan."
+        Me.lblInfoMember.Text = "Member yang dihapus tidak bisa login lagi."
         '
         'btnStatusMember
         '
@@ -852,14 +852,14 @@ Partial Class FormAdmin
         Me.btnStatusMember.BackColor = System.Drawing.Color.FromArgb(14, 116, 144)
         Me.btnStatusMember.TabIndex = 37
         Me.btnStatusMember.Location = New System.Drawing.Point(20, 188)
-        Me.btnStatusMember.Text = "Nonaktifkan"
+        Me.btnStatusMember.Text = "Hapus member"
         '
         'btnStatusLayanan
         '
         Me.btnStatusLayanan.Location = New System.Drawing.Point(20, 304)
         Me.btnStatusLayanan.Name = "btnStatusLayanan"
         Me.btnStatusLayanan.Size = New System.Drawing.Size(250, 42)
-        Me.btnStatusLayanan.Text = "Nonaktifkan layanan"
+        Me.btnStatusLayanan.Text = "Hapus layanan"
         Me.btnStatusLayanan.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.btnStatusLayanan.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
         Me.btnStatusLayanan.FlatStyle = System.Windows.Forms.FlatStyle.Flat

@@ -37,7 +37,7 @@ Public Class FormLogin
         End If
 
         If nonaktif Then
-            MessageBox.Show("Akun ini sudah dinonaktifkan. Hubungi admin.")
+            MessageBox.Show("Akun ini sudah dihapus. Hubungi admin.")
             Return
         End If
 

@@ -150,7 +150,7 @@ Public Class FormAdmin
     Private Sub MuatLayanan()
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT id_layanan AS ID, nama_layanan AS Layanan, harga_per_kg AS `Harga per kg`, IF(status_aktif = 1, 'Aktif', 'Nonaktif') AS Status FROM layanan", conn)
+            Dim da As New MySqlDataAdapter("SELECT id_layanan AS ID, nama_layanan AS Layanan, harga_per_kg AS `Harga per kg` FROM layanan WHERE status_aktif = 1", conn)
             Dim dt As New DataTable
             da.Fill(dt)
             dgvLayanan.DataSource = dt
@@ -167,7 +167,6 @@ Public Class FormAdmin
         idLayananDipilih = Convert.ToInt32(r.Cells("ID").Value)
         txtNamaLayanan.Text = r.Cells("Layanan").Value & ""
         txtHarga.Text = r.Cells("Harga per kg").Value & ""
-        btnStatusLayanan.Text = If(r.Cells("Status").Value & "" = "Aktif", "Nonaktifkan layanan", "Aktifkan layanan")
     End Sub
 
     Private Sub btnSimpanLayanan_Click(sender As Object, e As EventArgs) Handles btnSimpanLayanan.Click
@@ -179,10 +178,25 @@ Public Class FormAdmin
     End Sub
 
     Private Sub btnTambahLayanan_Click(sender As Object, e As EventArgs) Handles btnTambahLayanan.Click
+        ' kalau nama ini pernah dihapus, data lamanya dipakai lagi
+        Try
+            Buka()
+            Dim cek As New MySqlCommand("SELECT COUNT(*) FROM layanan WHERE nama_layanan = @n AND status_aktif = 0", conn)
+            cek.Parameters.AddWithValue("@n", txtNamaLayanan.Text.Trim())
+            If Convert.ToInt32(cek.ExecuteScalar()) > 0 Then
+                SimpanLayanan("UPDATE layanan SET harga_per_kg = @h, status_aktif = 1 WHERE nama_layanan = @n")
+                Return
+            End If
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+            Return
+        Finally
+            Tutup()
+        End Try
         SimpanLayanan("INSERT INTO layanan (nama_layanan, harga_per_kg) VALUES (@n, @h)")
     End Sub
 
-    ' "hapus" layanan = status_aktif jadi 0, pesanan lama tetap aman
+    ' di aplikasi terhapus, di database cuma status_aktif = 0 supaya pesanan lama aman
     Private Sub btnStatusLayanan_Click(sender As Object, e As EventArgs) Handles btnStatusLayanan.Click
         If dgvLayanan.CurrentRow Is Nothing Then
             MessageBox.Show("Pilih layanan dulu.")
@@ -190,14 +204,11 @@ Public Class FormAdmin
         End If
         Dim id As Integer = Convert.ToInt32(dgvLayanan.CurrentRow.Cells("ID").Value)
         Dim nama As String = dgvLayanan.CurrentRow.Cells("Layanan").Value & ""
-        Dim statusBaru As Integer = If(dgvLayanan.CurrentRow.Cells("Status").Value & "" = "Aktif", 0, 1)
-        Dim aksi As String = If(statusBaru = 0, "Nonaktifkan", "Aktifkan")
-        If MessageBox.Show(aksi & " layanan " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
+        If MessageBox.Show("Hapus layanan " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
 
         Try
             Buka()
-            Dim cmd As New MySqlCommand("UPDATE layanan SET status_aktif = @s WHERE id_layanan = @id", conn)
-            cmd.Parameters.AddWithValue("@s", statusBaru)
+            Dim cmd As New MySqlCommand("UPDATE layanan SET status_aktif = 0 WHERE id_layanan = @id", conn)
             cmd.Parameters.AddWithValue("@id", id)
             cmd.ExecuteNonQuery()
         Catch ex As Exception
@@ -206,6 +217,9 @@ Public Class FormAdmin
         Finally
             Tutup()
         End Try
+        idLayananDipilih = 0
+        txtNamaLayanan.Clear()
+        txtHarga.Clear()
         MuatLayanan()
     End Sub
 
@@ -268,8 +282,8 @@ Public Class FormAdmin
     Private Sub MuatMember()
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT id_user AS ID, nama AS Nama, no_hp AS `No HP`, username AS Username, " &
-                "IF(status_aktif = 1, 'Aktif', 'Nonaktif') AS Status FROM users WHERE peran = 'customer' ORDER BY nama", conn)
+            Dim da As New MySqlDataAdapter("SELECT id_user AS ID, nama AS Nama, no_hp AS `No HP`, username AS Username " &
+                "FROM users WHERE peran = 'customer' AND status_aktif = 1 ORDER BY nama", conn)
             Dim dt As New DataTable
             da.Fill(dt)
             dgvMember.DataSource = dt
@@ -281,12 +295,11 @@ Public Class FormAdmin
     End Sub
 
     Private Sub dgvMember_SelectionChanged(sender As Object, e As EventArgs) Handles dgvMember.SelectionChanged
-        If dgvMember.CurrentRow Is Nothing OrElse Not dgvMember.Columns.Contains("Status") Then Return
+        If dgvMember.CurrentRow Is Nothing OrElse Not dgvMember.Columns.Contains("Nama") Then Return
         lblNamaMember.Text = dgvMember.CurrentRow.Cells("Nama").Value & ""
-        btnStatusMember.Text = If(dgvMember.CurrentRow.Cells("Status").Value & "" = "Aktif", "Nonaktifkan", "Aktifkan")
     End Sub
 
-    ' "hapus" member = status_aktif jadi 0, datanya tidak dihapus
+    ' di aplikasi terhapus, di database cuma status_aktif = 0 supaya pesanan lama aman
     Private Sub btnStatusMember_Click(sender As Object, e As EventArgs) Handles btnStatusMember.Click
         If dgvMember.CurrentRow Is Nothing Then
             MessageBox.Show("Pilih member dulu.")
@@ -294,14 +307,11 @@ Public Class FormAdmin
         End If
         Dim id As Integer = Convert.ToInt32(dgvMember.CurrentRow.Cells("ID").Value)
         Dim nama As String = dgvMember.CurrentRow.Cells("Nama").Value & ""
-        Dim statusBaru As Integer = If(dgvMember.CurrentRow.Cells("Status").Value & "" = "Aktif", 0, 1)
-        Dim aksi As String = If(statusBaru = 0, "Nonaktifkan", "Aktifkan")
-        If MessageBox.Show(aksi & " member " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
+        If MessageBox.Show("Hapus member " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
 
         Try
             Buka()
-            Dim cmd As New MySqlCommand("UPDATE users SET status_aktif = @s WHERE id_user = @id AND peran = 'customer'", conn)
-            cmd.Parameters.AddWithValue("@s", statusBaru)
+            Dim cmd As New MySqlCommand("UPDATE users SET status_aktif = 0 WHERE id_user = @id AND peran = 'customer'", conn)
             cmd.Parameters.AddWithValue("@id", id)
             cmd.ExecuteNonQuery()
         Catch ex As Exception
@@ -310,6 +320,7 @@ Public Class FormAdmin
         Finally
             Tutup()
         End Try
+        lblNamaMember.Text = "-"
         MuatMember()
     End Sub
 
