@@ -91,6 +91,7 @@ Partial Class FormAdmin
         Me.lblInfoMember = New System.Windows.Forms.Label()
         Me.btnStatusMember = New System.Windows.Forms.Button()
         CType(Me.dgvMember, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.btnStatusLayanan = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         gayaHeader.BackColor = System.Drawing.Color.FromArgb(236, 243, 248)
         gayaHeader.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85)
@@ -853,11 +854,28 @@ Partial Class FormAdmin
         Me.btnStatusMember.Location = New System.Drawing.Point(20, 188)
         Me.btnStatusMember.Text = "Nonaktifkan"
         '
+        'btnStatusLayanan
+        '
+        Me.btnStatusLayanan.Location = New System.Drawing.Point(20, 304)
+        Me.btnStatusLayanan.Name = "btnStatusLayanan"
+        Me.btnStatusLayanan.Size = New System.Drawing.Size(250, 42)
+        Me.btnStatusLayanan.Text = "Nonaktifkan layanan"
+        Me.btnStatusLayanan.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.btnStatusLayanan.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42)
+        Me.btnStatusLayanan.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnStatusLayanan.FlatAppearance.BorderSize = 1
+        Me.btnStatusLayanan.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225)
+        Me.btnStatusLayanan.UseVisualStyleBackColor = False
+        Me.btnStatusLayanan.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStatusLayanan.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.btnStatusLayanan.TabIndex = 38
+        '
         'FormAdmin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1160, 620)
+        Me.pnlEditLayanan.Controls.Add(Me.btnStatusLayanan)
         Me.pnlMember.Controls.Add(Me.dgvMember)
         Me.pnlDetailMember.Controls.Add(Me.lblMemberCap)
         Me.pnlDetailMember.Controls.Add(Me.lblNamaMember)
@@ -998,5 +1016,6 @@ Partial Class FormAdmin
     Friend WithEvents lblNamaMember As System.Windows.Forms.Label
     Friend WithEvents lblInfoMember As System.Windows.Forms.Label
     Friend WithEvents btnStatusMember As System.Windows.Forms.Button
+    Friend WithEvents btnStatusLayanan As System.Windows.Forms.Button
 
 End Class

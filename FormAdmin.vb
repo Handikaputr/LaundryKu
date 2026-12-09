@@ -150,7 +150,7 @@ Public Class FormAdmin
     Private Sub MuatLayanan()
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT id_layanan AS ID, nama_layanan AS Layanan, harga_per_kg AS `Harga per kg` FROM layanan", conn)
+            Dim da As New MySqlDataAdapter("SELECT id_layanan AS ID, nama_layanan AS Layanan, harga_per_kg AS `Harga per kg`, IF(status_aktif = 1, 'Aktif', 'Nonaktif') AS Status FROM layanan", conn)
             Dim dt As New DataTable
             da.Fill(dt)
             dgvLayanan.DataSource = dt
@@ -167,6 +167,7 @@ Public Class FormAdmin
         idLayananDipilih = Convert.ToInt32(r.Cells("ID").Value)
         txtNamaLayanan.Text = r.Cells("Layanan").Value & ""
         txtHarga.Text = r.Cells("Harga per kg").Value & ""
+        btnStatusLayanan.Text = If(r.Cells("Status").Value & "" = "Aktif", "Nonaktifkan layanan", "Aktifkan layanan")
     End Sub
 
     Private Sub btnSimpanLayanan_Click(sender As Object, e As EventArgs) Handles btnSimpanLayanan.Click
@@ -179,6 +180,33 @@ Public Class FormAdmin
 
     Private Sub btnTambahLayanan_Click(sender As Object, e As EventArgs) Handles btnTambahLayanan.Click
         SimpanLayanan("INSERT INTO layanan (nama_layanan, harga_per_kg) VALUES (@n, @h)")
+    End Sub
+
+    ' "hapus" layanan = status_aktif jadi 0, pesanan lama tetap aman
+    Private Sub btnStatusLayanan_Click(sender As Object, e As EventArgs) Handles btnStatusLayanan.Click
+        If dgvLayanan.CurrentRow Is Nothing Then
+            MessageBox.Show("Pilih layanan dulu.")
+            Return
+        End If
+        Dim id As Integer = Convert.ToInt32(dgvLayanan.CurrentRow.Cells("ID").Value)
+        Dim nama As String = dgvLayanan.CurrentRow.Cells("Layanan").Value & ""
+        Dim statusBaru As Integer = If(dgvLayanan.CurrentRow.Cells("Status").Value & "" = "Aktif", 0, 1)
+        Dim aksi As String = If(statusBaru = 0, "Nonaktifkan", "Aktifkan")
+        If MessageBox.Show(aksi & " layanan " & nama & "?", "Konfirmasi", MessageBoxButtons.YesNo) <> DialogResult.Yes Then Return
+
+        Try
+            Buka()
+            Dim cmd As New MySqlCommand("UPDATE layanan SET status_aktif = @s WHERE id_layanan = @id", conn)
+            cmd.Parameters.AddWithValue("@s", statusBaru)
+            cmd.Parameters.AddWithValue("@id", id)
+            cmd.ExecuteNonQuery()
+        Catch ex As Exception
+            MessageBox.Show("Gagal: " & ex.Message)
+            Return
+        Finally
+            Tutup()
+        End Try
+        MuatLayanan()
     End Sub
 
     ' dipakai tombol Simpan (UPDATE) dan Tambah (INSERT)

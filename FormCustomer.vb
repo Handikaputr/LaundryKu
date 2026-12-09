@@ -10,7 +10,7 @@ Public Class FormCustomer
         dtLayanan.Clear()   ' supaya layanan tidak dobel saat login ulang
         Try
             Buka()
-            Dim da As New MySqlDataAdapter("SELECT id_layanan, nama_layanan, harga_per_kg FROM layanan", conn)
+            Dim da As New MySqlDataAdapter("SELECT id_layanan, nama_layanan, harga_per_kg FROM layanan WHERE status_aktif = 1", conn)
             da.Fill(dtLayanan)
         Catch ex As Exception
             MessageBox.Show("Gagal: " & ex.Message)
@@ -37,6 +37,10 @@ Public Class FormCustomer
     End Sub
 
     Private Sub btnKirim_Click(sender As Object, e As EventArgs) Handles btnKirim.Click
+        If cmbLayanan.SelectedIndex < 0 Then
+            MessageBox.Show("Belum ada layanan yang tersedia.")
+            Return
+        End If
         Dim berat As Double
         If Not Double.TryParse(txtBerat.Text, berat) OrElse berat <= 0 Then
             MessageBox.Show("Berat harus berupa angka lebih dari 0.")
